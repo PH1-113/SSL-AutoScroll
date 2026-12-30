@@ -1,0 +1,23 @@
+defaults:
+  step: 600
+  step_jitter: 0.2
+  pause: 1.5
+  pause_jitter: 0.3
+  mode: pingpong
+  smooth: false
+  load_wait: 2.0
+
+tasks:
+  - url: https://example.com/a
+    loops: 50
+
+  - url: https://example.com/b
+    selector: ".feed-list"
+    mode: down
+    pause: 1.0
+
+  - url: https://example.com/c
+    mode: topbottom
+    smooth: true
+    step: 400
+    loops: 10
